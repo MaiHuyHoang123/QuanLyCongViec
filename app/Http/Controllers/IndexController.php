@@ -5,19 +5,45 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Job;
 use App\Staff;
+use App\StaffImplementJob;
 use App\Team;
+use App\TeamImplementJob;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 
 
 class IndexController extends Controller
 {
-    public function home(){
-        $jobs =  Job::orderBy('prioritize', 'desc')
-                ->orderBy(function ($query) {
-                    $query->selectRaw('DATEDIFF(end_time, NOW()) as days_remaining');
-                }, 'desc')
-                ->paginate(10);
-        return view('home', compact('jobs'));
+    public static function getIndexCompleteJob($jobs){
+        for($i = $jobs->count() - 1; $i >= 0; $i--){
+            if($jobs[$i]->status != 2){
+                return $i;
+            }
+        }
+    }
+    public function home(Request $request){
+        if(Auth::guard('staff')->check()){
+            $idJobImplementByStaff = StaffImplementJob::where('staff_id','like','%' . Auth::guard('staff')->user()->id . '%')->select('job_id')->get();
+            $jobs = Job::whereIn('id',$idJobImplementByStaff)->orderBy('prioritize', 'desc')
+            ->orderBy('end_time')->get();
+            return view('home', compact('jobs'));
+
+        }
+        if(Auth::check()){
+            $jobs = Job::orderBy('prioritize', 'desc')
+                    ->orderBy('end_time')->get();  
+            $job = new Job();
+            for ($i = 0; $i < $jobs->count(); $i++) {
+                $indexCompleteJob = IndexController::getIndexCompleteJob($jobs);
+                if($indexCompleteJob < $i) break;
+                if($jobs[$i]->status == 2){
+                    $job = $jobs[$i];
+                    $jobs[$i] = $jobs[$indexCompleteJob];
+                    $jobs[$indexCompleteJob] = $job;
+                } 
+            }
+            return view('home', compact('jobs'));
+        }
     }
     public function getJobDetail($id){
         $job = Job::find($id);
@@ -51,8 +77,15 @@ class IndexController extends Controller
         else {
             $job->file_name = 'No File';
             $job->file_link = '#';
+            
         }
-        return view('modal.edit_modal', compact('job'));
+        $teamImplementJob = TeamImplementJob::where('job_id',$job->id)->first();
+        if($teamImplementJob === null) {
+            return view('modal.edit_modal', compact('job'));
+        }else{
+            $team = Team::where('id',$teamImplementJob->id)->first();
+            return view('modal.edit_modal', compact('job','team'));
+        }
     }
     public function getReport($id){
         $job = Job::find($id);

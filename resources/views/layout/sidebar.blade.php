@@ -20,6 +20,7 @@
           <span class="link-title">Công việc</span>
         </a>
       </li>
+      @if(Auth::check())
       <li class="nav-item nav-category">Quản lý</li>
       <li class="nav-item">
         <a href="{{ route('staff') }}" class="nav-link">
@@ -33,6 +34,7 @@
           <span class="link-title">Nhóm</span>
         </a>
       </li>
+      @endif
     </ul>
   </div>
 </nav>

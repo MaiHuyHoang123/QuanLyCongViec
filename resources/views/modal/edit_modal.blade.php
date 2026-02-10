@@ -3,8 +3,9 @@
     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div class="modal-body">
-    <form action="" method="POST" enctype="multipart/form-data">
+    <form action="{{route('update-job')}}" method="POST" enctype="multipart/form-data">
         @csrf
+        <input type="text" value="{{$job->id}}" name="job_id" hidden>
         <div class="mb-3">
             <label for="taskName" class="form-label">Tên công việc:</label>
             <input type="text" class="form-control bg-transparent border-primary" id="taskName" name="name" required value="{{ $job->name }}">
@@ -20,7 +21,17 @@
         <div class="mb-3">
             <label for="taskName" class="form-label">File công việc:</label>
             <p class="text-muted">File đã chọn: {{ $job->file_name }}</p>
-            <input type="file" class="form-control bg-transparent border-primary" id="taskName" name="start_file" required value="">
+            <input type="file" class="form-control bg-transparent border-primary" id="taskName" name="start_file" value="">
+        </div>
+        <div class="mb-3">
+            <label for="taskName" class="form-label">Nhóm thực hiện:</label>
+            <select value="{{$team->name ?? 'chọn nhóm thực hiện ...'}}" class="form-select selection-team bg-transparent border-primary" name="team_implement_job" aria-label="Default select example">
+                <option>Nhóm thực hiện ...</option>
+           </select>
+        </div>
+        <div class="mb-3">
+            <label for="taskName" class="form-label">Nhân viên thực hiện:</label>
+            <x-multi-select class="form-control bg-transparent border-primary selection-staff" id="staff-implement-job-edit" name="staff_implement_job"></x-multi-select>
         </div>
         <div class="row">
             <div class="col-sm-6">

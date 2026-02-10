@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 15, 2023 lúc 05:48 PM
--- Phiên bản máy phục vụ: 10.4.28-MariaDB
--- Phiên bản PHP: 8.2.4
+-- Thời gian đã tạo: Th12 22, 2023 lúc 02:37 AM
+-- Phiên bản máy phục vụ: 10.4.32-MariaDB
+-- Phiên bản PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Cơ sở dữ liệu: `job`
+-- Cơ sở dữ liệu: `jobmanager_1`
 --
 
 -- --------------------------------------------------------
@@ -99,21 +99,21 @@ INSERT INTO `data_rows` (`id`, `data_type_id`, `field`, `type`, `display_name`, 
 (26, 4, 'slug', 'text', 'Slug', 1, 1, 1, 1, 1, 1, '{\"slugify\":{\"origin\":\"name\"}}', 5),
 (27, 4, 'created_at', 'timestamp', 'Created At', 0, 0, 1, 0, 0, 0, NULL, 6),
 (28, 4, 'updated_at', 'timestamp', 'Updated At', 0, 0, 0, 0, 0, 0, NULL, 7),
-(29, 5, 'id', 'number', 'ID', 1, 0, 0, 0, 0, 0, NULL, 1),
-(30, 5, 'author_id', 'text', 'Author', 1, 0, 1, 1, 0, 1, NULL, 2),
-(31, 5, 'category_id', 'text', 'Category', 1, 0, 1, 1, 1, 0, NULL, 3),
-(32, 5, 'title', 'text', 'Title', 1, 1, 1, 1, 1, 1, NULL, 4),
-(33, 5, 'excerpt', 'text_area', 'Excerpt', 1, 0, 1, 1, 1, 1, NULL, 5),
-(34, 5, 'body', 'rich_text_box', 'Body', 1, 0, 1, 1, 1, 1, NULL, 6),
+(29, 5, 'id', 'number', 'ID', 1, 0, 0, 0, 0, 0, '{}', 1),
+(30, 5, 'author_id', 'text', 'Author', 1, 0, 1, 1, 0, 1, '{}', 2),
+(31, 5, 'category_id', 'text', 'Category', 0, 0, 1, 1, 1, 0, '{}', 3),
+(32, 5, 'title', 'text', 'Title', 1, 1, 1, 1, 1, 1, '{}', 4),
+(33, 5, 'excerpt', 'text_area', 'Excerpt', 0, 0, 1, 1, 1, 1, '{}', 5),
+(34, 5, 'body', 'rich_text_box', 'Body', 1, 0, 1, 1, 1, 1, '{}', 6),
 (35, 5, 'image', 'image', 'Post Image', 0, 1, 1, 1, 1, 1, '{\"resize\":{\"width\":\"1000\",\"height\":\"null\"},\"quality\":\"70%\",\"upsize\":true,\"thumbnails\":[{\"name\":\"medium\",\"scale\":\"50%\"},{\"name\":\"small\",\"scale\":\"25%\"},{\"name\":\"cropped\",\"crop\":{\"width\":\"300\",\"height\":\"250\"}}]}', 7),
 (36, 5, 'slug', 'text', 'Slug', 1, 0, 1, 1, 1, 1, '{\"slugify\":{\"origin\":\"title\",\"forceUpdate\":true},\"validation\":{\"rule\":\"unique:posts,slug\"}}', 8),
-(37, 5, 'meta_description', 'text_area', 'Meta Description', 1, 0, 1, 1, 1, 1, NULL, 9),
-(38, 5, 'meta_keywords', 'text_area', 'Meta Keywords', 1, 0, 1, 1, 1, 1, NULL, 10),
-(39, 5, 'status', 'select_dropdown', 'Status', 1, 1, 1, 1, 1, 1, '{\"default\":\"DRAFT\",\"options\":{\"PUBLISHED\":\"published\",\"DRAFT\":\"draft\",\"PENDING\":\"pending\"}}', 11),
-(40, 5, 'created_at', 'timestamp', 'Created At', 0, 1, 1, 0, 0, 0, NULL, 12),
-(41, 5, 'updated_at', 'timestamp', 'Updated At', 0, 0, 0, 0, 0, 0, NULL, 13),
-(42, 5, 'seo_title', 'text', 'SEO Title', 0, 1, 1, 1, 1, 1, NULL, 14),
-(43, 5, 'featured', 'checkbox', 'Featured', 1, 1, 1, 1, 1, 1, NULL, 15),
+(37, 5, 'meta_description', 'text_area', 'Meta Description', 0, 0, 1, 1, 1, 1, '{}', 9),
+(38, 5, 'meta_keywords', 'text_area', 'Meta Keywords', 0, 0, 1, 1, 1, 1, '{}', 10),
+(39, 5, 'status', 'select_multiple', 'Status', 1, 1, 1, 1, 1, 1, '{\"default\":\"DRAFT\",\"options\":{\"PUBLISHED\":\"published\",\"DRAFT\":\"draft\",\"PENDING\":\"pending\",\"PRIVATE\":\"private\"}}', 11),
+(40, 5, 'created_at', 'timestamp', 'Created At', 0, 1, 1, 0, 0, 0, '{}', 12),
+(41, 5, 'updated_at', 'timestamp', 'Updated At', 0, 0, 0, 0, 0, 0, '{}', 13),
+(42, 5, 'seo_title', 'text', 'SEO Title', 0, 1, 1, 1, 1, 1, '{}', 14),
+(43, 5, 'featured', 'checkbox', 'Featured', 1, 1, 1, 1, 1, 1, '{}', 15),
 (44, 6, 'id', 'number', 'ID', 1, 0, 0, 0, 0, 0, NULL, 1),
 (45, 6, 'author_id', 'text', 'Author', 1, 0, 0, 0, 0, 0, NULL, 2),
 (46, 6, 'title', 'text', 'Title', 1, 1, 1, 1, 1, 1, NULL, 3),
@@ -167,7 +167,12 @@ INSERT INTO `data_rows` (`id`, `data_type_id`, `field`, `type`, `display_name`, 
 (107, 13, 'role_id', 'select_dropdown', 'Role', 0, 1, 1, 1, 1, 1, '{\"default\":\"2\",\"options\":{\"1\":\"Admin\",\"2\":\"Ng\\u01b0\\u1eddi d\\u00f9ng\"}}', 4),
 (109, 1, 'team_id', 'text', 'Team', 0, 1, 1, 1, 1, 1, '{}', 12),
 (113, 13, 'staff_belongsto_team_relationship_1', 'relationship', 'teams', 0, 1, 1, 1, 1, 1, '{\"model\":\"App\\\\Team\",\"table\":\"teams\",\"type\":\"belongsTo\",\"column\":\"team_id\",\"key\":\"id\",\"label\":\"name\",\"pivot_table\":\"categories\",\"pivot\":\"0\",\"taggable\":\"0\"}', 7),
-(114, 1, 'user_belongsto_team_relationship', 'relationship', 'teams', 0, 1, 1, 1, 1, 1, '{\"model\":\"App\\\\Team\",\"table\":\"teams\",\"type\":\"belongsTo\",\"column\":\"team_id\",\"key\":\"id\",\"label\":\"name\",\"pivot_table\":\"categories\",\"pivot\":\"0\",\"taggable\":\"0\"}', 13);
+(114, 1, 'user_belongsto_team_relationship', 'relationship', 'teams', 0, 1, 1, 1, 1, 1, '{\"model\":\"App\\\\Team\",\"table\":\"teams\",\"type\":\"belongsTo\",\"column\":\"team_id\",\"key\":\"id\",\"label\":\"name\",\"pivot_table\":\"categories\",\"pivot\":\"0\",\"taggable\":\"0\"}', 13),
+(116, 15, 'id', 'text', 'Id', 1, 0, 0, 0, 0, 0, '{}', 1),
+(117, 15, 'multiple_select', 'select_multiple', 'Multiple Select', 0, 1, 1, 1, 1, 1, '{\"options\":{\"option1\":\"Option 1 Text\",\"option2\":\"Option 2 Text jdsnjhcbdjhbvjhfb\",\"option3\":\"Option 3 Text\",\"option4\":\"Option 4 Text\",\"option5\":\"Option 5 Text\",\"option6\":\"Option 6 Text\",\"option7\":\"Option 7 Text\",\"option8\":\"Option 8 Text\",\"option9\":\"Option 9 Text\",\"option10\":\"Option 10 Text\",\"option11\":\"Option 11 Text\",\"option12\":\"Option 12 Text\",\"option13\":\"Option 13 Text\",\"option14\":\"Option 14 Text\"}}', 2),
+(118, 15, 'created_at', 'timestamp', 'Created At', 0, 1, 1, 1, 0, 1, '{}', 3),
+(119, 15, 'updated_at', 'timestamp', 'Updated At', 0, 0, 0, 0, 0, 0, '{}', 4),
+(120, 13, 'password', 'text', 'Password', 1, 1, 1, 1, 1, 1, '{}', 7);
 
 -- --------------------------------------------------------
 
@@ -202,13 +207,14 @@ INSERT INTO `data_types` (`id`, `name`, `slug`, `display_name_singular`, `displa
 (2, 'menus', 'menus', 'Menu', 'Menus', 'voyager-list', 'TCG\\Voyager\\Models\\Menu', NULL, '', '', 1, 0, NULL, '2023-11-27 23:54:11', '2023-11-27 23:54:11'),
 (3, 'roles', 'roles', 'Role', 'Roles', 'voyager-lock', 'TCG\\Voyager\\Models\\Role', NULL, 'TCG\\Voyager\\Http\\Controllers\\VoyagerRoleController', NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"desc\",\"default_search_key\":null,\"scope\":null}', '2023-11-27 23:54:11', '2023-12-05 00:57:29'),
 (4, 'categories', 'categories', 'Category', 'Categories', 'voyager-categories', 'TCG\\Voyager\\Models\\Category', NULL, '', '', 1, 0, NULL, '2023-11-27 23:54:12', '2023-11-27 23:54:12'),
-(5, 'posts', 'posts', 'Post', 'Posts', 'voyager-news', 'TCG\\Voyager\\Models\\Post', 'TCG\\Voyager\\Policies\\PostPolicy', '', '', 1, 0, NULL, '2023-11-27 23:54:13', '2023-11-27 23:54:13'),
+(5, 'posts', 'posts', 'Post', 'Posts', 'voyager-news', 'TCG\\Voyager\\Models\\Post', 'TCG\\Voyager\\Policies\\PostPolicy', NULL, NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"desc\",\"default_search_key\":null,\"scope\":null}', '2023-11-27 23:54:13', '2023-12-19 02:11:02'),
 (6, 'pages', 'pages', 'Page', 'Pages', 'voyager-file-text', 'TCG\\Voyager\\Models\\Page', NULL, '', '', 1, 0, NULL, '2023-11-27 23:54:13', '2023-11-27 23:54:13'),
 (7, 'jobs', 'jobs', 'Job', 'Jobs', NULL, 'App\\Job', NULL, NULL, NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"asc\",\"default_search_key\":null,\"scope\":null}', '2023-11-28 01:35:42', '2023-12-13 01:33:44'),
 (8, 'teams', 'teams', 'Team', 'Team', NULL, 'App\\Team', NULL, NULL, NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"asc\",\"default_search_key\":null,\"scope\":null}', '2023-11-28 01:52:01', '2023-12-13 01:17:27'),
 (10, 'staff', 'staff', 'Staff', 'Staff', NULL, 'App\\Staff', NULL, NULL, NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"asc\",\"default_search_key\":null,\"scope\":null}', '2023-11-28 02:15:25', '2023-11-28 23:54:10'),
 (11, 'list_comments', 'list-comments', 'List Comment', 'List Comments', NULL, 'App\\ListComment', NULL, NULL, NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"asc\",\"default_search_key\":null,\"scope\":null}', '2023-11-28 02:48:52', '2023-11-28 03:23:44'),
-(13, 'staffs', 'staffs', 'Staff', 'Staff', NULL, 'App\\Staff', NULL, NULL, NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"asc\",\"default_search_key\":null,\"scope\":null}', '2023-12-05 00:07:52', '2023-12-13 01:19:45');
+(13, 'staffs', 'staffs', 'Staff', 'Staffs', NULL, 'App\\Staff', NULL, NULL, NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"asc\",\"default_search_key\":null,\"scope\":null}', '2023-12-05 00:07:52', '2023-12-20 19:58:21'),
+(15, 'tests', 'tests', 'Test', 'Tests', NULL, 'App\\Test', NULL, NULL, NULL, 1, 0, '{\"order_column\":null,\"order_display_column\":null,\"order_direction\":\"asc\",\"default_search_key\":null,\"scope\":null}', '2023-12-19 02:26:11', '2023-12-19 18:39:00');
 
 -- --------------------------------------------------------
 
@@ -255,9 +261,20 @@ CREATE TABLE `jobs` (
 INSERT INTO `jobs` (`id`, `name`, `desc`, `content`, `start_file`, `start_time`, `end_time`, `complete_file`, `prioritize`, `status`, `created_at`, `updated_at`, `comment`) VALUES
 (1, 'CÔng việc 1', 'âbca', '<p>&acirc;bca</p>', '[{\"download_link\":\"jobs\\\\December2023\\\\OGN04BreAscgj1Hv18n3.xlsx\",\"original_name\":\"DANH S\\u00c1CH DOANH NGHI\\u1ec6P.xlsx\"}]', '2023-12-02', '2023-12-02', '', 1, 2, '2023-11-28 02:57:00', '2023-11-28 03:20:10', NULL),
 (2, 'Công việc 2', 'aksn naijdbfijjasnijp abgjiba ịeg', '<p>aksn naijdbfijjasnijp abgjiba ịegaksn naijdbfijjasnijp abgjiba ịegaksn naijdbfijjasnijp abgjiba ịegaksn naijdbfijjasnijp abgjiba ịeg</p>', '[{\"download_link\":\"jobs\\\\December2023\\\\8mOiiiyeM1VpGjoIF1Io.docx\",\"original_name\":\"B\\u00e1o-C\\u00e1o-N11-UDCNPTPM.docx\"}]', '2023-12-04', '2023-12-06', '[{\"download_link\":\"jobs\\\\December2023\\\\LpgzD1i1ZVCiys83kxwX.pdf\",\"original_name\":\"CV N\\u00d4NG Ho\\u00e0ng D\\u01b0\\u01a1ng - hduong-TopCV.vn.pdf\"}]', 0, 4, NULL, NULL, NULL),
-(3, 'Công việc mới', 'asfasijjjfaijsb fijwabdijabsdijf', '<p>asfasijjjfaijsb fijwabdijabsdijf</p>', '[{\"download_link\":\"jobs\\\\December2023\\\\It6wnZg00tn5c3ELyz8b.docx\",\"original_name\":\"B\\u00e1o-C\\u00e1o-N11-UDCNPTPM.docx\"}]', '2023-12-14', '2023-12-15', '[{\"download_link\":\"jobs\\\\December2023\\\\8V7yxYtcIgCW3ItAgXrJ.docx\",\"original_name\":\"B\\u00e1o-C\\u00e1o-N11-UDCNPTPM.docx\"}]', 1, 5, NULL, NULL, NULL),
-(4, 'Việc ngày 5-12', 'ajsdhfij nsdasdf', '<p>asfsdgasjf &iacute;udhasaaa</p>', '[{\"download_link\":\"jobs\\\\December2023\\\\P06RYwy7ckt6SkdG9ofv.docx\",\"original_name\":\"B\\u00e1o C\\u00e1o Nh\\u00f3m 2 - QLDA.docx\"}]', '2023-12-05', '2023-12-07', '[]', 1, 1, NULL, NULL, 'ahhahhaahahhaihihi'),
-(6, 'hihihi', 'áo cotton', '<p>&aacute;o cotton&aacute;o cotton&aacute;o cotton</p>', '[{\"download_link\":\"jobs\\\\December2023\\\\BwqCz8XtHNaWFs63KCjp.docx\",\"original_name\":\"Baocaothuctajp.docx\"}]', '2023-12-14', '2023-12-15', '[]', 0, 1, NULL, NULL, NULL);
+(3, 'Công việc mới', 'asfasijjjfaijsb fijwabdijabsdijf', '<p>asfasijjjfaijsb fijwabdijabsdijf</p>', '[{\"download_link\":\"jobs\\\\December2023\\\\It6wnZg00tn5c3ELyz8b.docx\",\"original_name\":\"B\\u00e1o-C\\u00e1o-N11-UDCNPTPM.docx\"}]', '2023-12-14', '2023-12-15', '[{\"download_link\":\"jobs\\\\December2023\\\\8V7yxYtcIgCW3ItAgXrJ.docx\",\"original_name\":\"B\\u00e1o-C\\u00e1o-N11-UDCNPTPM.docx\"}]', 1, 2, NULL, NULL, NULL),
+(4, 'Việc ngày 5-12', 'ajsdhfij nsdasdf', '<p>asfsdgasjf &iacute;udhasaaa</p>', '[{\"download_link\":\"jobs\\\\December2023\\\\P06RYwy7ckt6SkdG9ofv.docx\",\"original_name\":\"B\\u00e1o C\\u00e1o Nh\\u00f3m 2 - QLDA.docx\"}]', '2023-12-05', '2023-12-07', '[]', 1, 2, NULL, NULL, 'ahhahhaahahhaihihi'),
+(6, 'hihihi', 'áo cotton', '<p>áo cottonáo cottonáo cotton</p>', '[{\"download_link\":\"jobs\\\\December2023\\\\BwqCz8XtHNaWFs63KCjp.docx\",\"original_name\":\"Baocaothuctajp.docx\"}]', '2023-12-14', '2023-12-15', '[]', 0, 1, NULL, NULL, NULL),
+(14, 'thu 7', 'lam viec extra', 'cong viec lam them 123', NULL, '2023-12-16', '2023-12-20', NULL, 1, 1, NULL, NULL, NULL),
+(15, 'Mai Huy Hoàng', 'lam viec', NULL, NULL, '2023-12-16', '2023-12-16', NULL, 1, 2, NULL, NULL, NULL),
+(16, 'headphone', 'lam viec', 'abcdefgh', NULL, '2023-12-18', '2023-12-25', NULL, 1, 1, NULL, NULL, NULL),
+(17, 'watch', 'ákjdnkajsnd', 'ádsdghbyrgny', NULL, '2023-12-18', '2023-12-19', NULL, 1, 1, NULL, NULL, NULL),
+(18, 'mice logitech', 'lam viec', 'grbthrnthn', NULL, '2023-12-18', '2023-12-20', NULL, 1, 1, NULL, NULL, NULL),
+(19, 'Mai Huy Hoàng', 'lam viec', NULL, NULL, '2023-12-19', '2023-12-19', NULL, 1, 1, NULL, NULL, NULL),
+(20, 'Mai Huy Hoàng', 'lam viec', NULL, NULL, '2023-12-19', '2023-12-19', NULL, 1, 2, NULL, NULL, NULL),
+(21, 'Mai Huy Hoàng', 'lam viec', NULL, NULL, '2023-12-19', '2023-12-19', NULL, 1, 1, NULL, NULL, NULL),
+(22, 'Mai Huy Hoàng', 'lam viec', NULL, NULL, '2023-12-19', '2023-12-19', NULL, 1, 1, NULL, NULL, NULL),
+(23, 'laptop', 'ákjdnkajsnd', 'ọidfifknv', NULL, '2023-12-19', '2023-12-26', NULL, 1, 1, NULL, NULL, NULL),
+(40, 'mice logitech common price', 'lam viec extra', 'kdsnkvfnsb', NULL, '2023-12-21', '2023-12-21', NULL, 1, 1, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -341,7 +358,8 @@ INSERT INTO `menu_items` (`id`, `menu_id`, `title`, `url`, `target`, `icon_class
 (14, 1, 'Công việc', '', '_self', 'voyager-window-list', '#000000', NULL, 4, '2023-11-28 01:35:42', '2023-11-28 01:47:44', 'voyager.jobs.index', 'null'),
 (15, 1, 'Team', '', '_self', 'voyager-people', '#000000', NULL, 5, '2023-11-28 01:52:01', '2023-11-28 01:53:17', 'voyager.teams.index', 'null'),
 (18, 1, 'Danh sách thảo luận', '', '_self', 'voyager-chat', '#000000', NULL, 8, '2023-11-28 02:48:53', '2023-12-05 00:09:06', 'voyager.list-comments.index', 'null'),
-(20, 1, 'Nhân viên', '', '_self', 'voyager-person', '#000000', NULL, 7, '2023-12-05 00:07:52', '2023-12-05 00:10:20', 'voyager.staffs.index', 'null');
+(20, 1, 'Nhân viên', '', '_self', 'voyager-person', '#000000', NULL, 7, '2023-12-05 00:07:52', '2023-12-05 00:10:20', 'voyager.staffs.index', 'null'),
+(23, 1, 'Tests', '', '_self', NULL, NULL, NULL, 12, '2023-12-19 02:26:11', '2023-12-19 02:26:11', 'voyager.tests.index', NULL);
 
 -- --------------------------------------------------------
 
@@ -512,7 +530,12 @@ INSERT INTO `permissions` (`id`, `key`, `table_name`, `created_at`, `updated_at`
 (72, 'read_staffs', 'staffs', '2023-12-05 00:07:52', '2023-12-05 00:07:52'),
 (73, 'edit_staffs', 'staffs', '2023-12-05 00:07:52', '2023-12-05 00:07:52'),
 (74, 'add_staffs', 'staffs', '2023-12-05 00:07:52', '2023-12-05 00:07:52'),
-(75, 'delete_staffs', 'staffs', '2023-12-05 00:07:52', '2023-12-05 00:07:52');
+(75, 'delete_staffs', 'staffs', '2023-12-05 00:07:52', '2023-12-05 00:07:52'),
+(81, 'browse_tests', 'tests', '2023-12-19 02:26:11', '2023-12-19 02:26:11'),
+(82, 'read_tests', 'tests', '2023-12-19 02:26:11', '2023-12-19 02:26:11'),
+(83, 'edit_tests', 'tests', '2023-12-19 02:26:11', '2023-12-19 02:26:11'),
+(84, 'add_tests', 'tests', '2023-12-19 02:26:11', '2023-12-19 02:26:11'),
+(85, 'delete_tests', 'tests', '2023-12-19 02:26:11', '2023-12-19 02:26:11');
 
 -- --------------------------------------------------------
 
@@ -594,7 +617,12 @@ INSERT INTO `permission_role` (`permission_id`, `role_id`) VALUES
 (72, 1),
 (73, 1),
 (74, 1),
-(75, 1);
+(75, 1),
+(81, 1),
+(82, 1),
+(83, 1),
+(84, 1),
+(85, 1);
 
 -- --------------------------------------------------------
 
@@ -716,17 +744,43 @@ CREATE TABLE `staffs` (
   `team_id` int(11) DEFAULT NULL,
   `role_id` int(11) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `password` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `staffs`
 --
 
-INSERT INTO `staffs` (`id`, `name`, `team_id`, `role_id`, `created_at`, `updated_at`) VALUES
-(2, 'Hoàng Dương', 1, 2, NULL, NULL),
-(3, 'Nông Hoàng Dương', 3, 2, NULL, NULL),
-(4, 'Trần Thơ', 2, 2, NULL, NULL);
+INSERT INTO `staffs` (`id`, `name`, `team_id`, `role_id`, `created_at`, `updated_at`, `password`) VALUES
+(2, 'Hoàng Dương', 1, 2, NULL, NULL, '$2y$12$/nfK/do6SJ9qupbmsHhm0O1RhUVDITClZ.G82bAEEzWNBHT/sKKqm'),
+(3, 'Nông Hoàng Dương', 3, 2, NULL, NULL, '$2y$12$zkFkh3NP03NHMRFhL4dWWOGhusTnrM6WxyQm212c5u6zYSVDNVUjG'),
+(4, 'Trần Thơ', 2, 2, '2023-12-21 03:12:00', NULL, '$2y$12$W6pSn36VVa4FwVqfwvZSpuHGXzChqVCkV4aZJpXHdmDwk44DM3o0K'),
+(5, 'Thuận', 3, 2, NULL, NULL, '$2y$12$YNKikyBLBhH55zWnUsc5zu7iT8qItGQoQDsN5CsT0FTYbsHFgyfna');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `staff_implement_jobs`
+--
+
+CREATE TABLE `staff_implement_jobs` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `job_id` int(10) UNSIGNED NOT NULL,
+  `staff_id` text NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `staff_implement_jobs`
+--
+
+INSERT INTO `staff_implement_jobs` (`id`, `job_id`, `staff_id`, `created_at`, `updated_at`) VALUES
+(2, 40, '2,4', '2023-12-20 19:10:48', '2023-12-20 19:31:05'),
+(4, 6, '4,5', '2023-12-21 18:18:43', '2023-12-21 18:18:43'),
+(5, 23, '5,2,3', '2023-12-21 18:19:03', '2023-12-21 18:19:03'),
+(6, 17, '5,4', '2023-12-21 18:19:23', '2023-12-21 18:19:23');
 
 -- --------------------------------------------------------
 
@@ -749,6 +803,46 @@ INSERT INTO `teams` (`id`, `name`, `created_at`, `updated_at`) VALUES
 (1, 'Thiết kế', '2023-11-28 02:09:00', '2023-11-28 02:24:27'),
 (2, 'Lập trình', '2023-11-28 02:09:00', '2023-11-28 02:24:18'),
 (3, 'Truyền thông', '2023-11-28 02:20:00', '2023-11-28 02:20:43');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `team_implement_jobs`
+--
+
+CREATE TABLE `team_implement_jobs` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `team_id` int(10) UNSIGNED NOT NULL,
+  `job_id` int(10) UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `team_implement_jobs`
+--
+
+INSERT INTO `team_implement_jobs` (`id`, `team_id`, `job_id`, `created_at`, `updated_at`) VALUES
+(1, 2, 21, '2023-12-18 19:32:54', '2023-12-18 19:32:54'),
+(2, 2, 22, '2023-12-18 19:33:44', '2023-12-18 19:33:44'),
+(3, 3, 23, '2023-12-18 20:28:05', '2023-12-18 20:28:05'),
+(4, 3, 14, '2023-12-18 20:41:29', '2023-12-18 20:45:48'),
+(18, 2, 40, '2023-12-20 19:10:48', '2023-12-20 19:10:48'),
+(20, 2, 6, '2023-12-21 18:18:43', '2023-12-21 18:18:43'),
+(21, 2, 17, '2023-12-21 18:19:23', '2023-12-21 18:19:23');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `tests`
+--
+
+CREATE TABLE `tests` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `multiple_select` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -829,7 +923,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `role_id`, `name`, `email`, `avatar`, `email_verified_at`, `password`, `remember_token`, `settings`, `created_at`, `updated_at`, `team_id`) VALUES
-(1, 1, 'Admin', 'admin@admin.com', 'users/default.png', NULL, '$2y$12$uzbFdNeJZMp6rGKG1yVQuuJ8WRp3ideTXUg9zxFpaGMYRFSJPtPNq', 'bAyoF2kJSkVJioehfsRbR4WTOYcWvwTcVwbNszr9bVXzPFlv0sKwIsE9O2aV', NULL, '2023-11-27 23:54:13', '2023-11-27 23:54:13', NULL),
+(1, 1, 'Admin', 'admin@admin.com', 'users/default.png', NULL, '$2y$12$uzbFdNeJZMp6rGKG1yVQuuJ8WRp3ideTXUg9zxFpaGMYRFSJPtPNq', '0edlYzLMnm6h7Jdz5ms69kqkAf6q1rwCjPLKAr8mZfFHEzOIHB4RDBXUgny3', NULL, '2023-11-27 23:54:13', '2023-11-27 23:54:13', NULL),
 (2, 1, 'Duong', 'admin@gmail.com', 'users/default.png', NULL, '$2y$12$ubERqQaHy1kN2DA.y7Nrxu2OKJZhQENDEBxwtDwDwdLsMQkv10g0O', 'r8f71XT7IjLUWAPgwq0jwiD5MFsF877T03P7gfLsdtCDGbCNrrMwYaGkuMiR', '{\"locale\":\"en\"}', '2023-11-27 23:54:52', '2023-12-05 00:48:42', NULL);
 
 -- --------------------------------------------------------
@@ -973,9 +1067,30 @@ ALTER TABLE `staffs`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Chỉ mục cho bảng `staff_implement_jobs`
+--
+ALTER TABLE `staff_implement_jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ForeignKey_JobId` (`job_id`);
+
+--
 -- Chỉ mục cho bảng `teams`
 --
 ALTER TABLE `teams`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Chỉ mục cho bảng `team_implement_jobs`
+--
+ALTER TABLE `team_implement_jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ForeignKey_TeamId` (`team_id`),
+  ADD KEY `ForeignKey_JobId` (`job_id`);
+
+--
+-- Chỉ mục cho bảng `tests`
+--
+ALTER TABLE `tests`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -1015,13 +1130,13 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT cho bảng `data_rows`
 --
 ALTER TABLE `data_rows`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=116;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
 
 --
 -- AUTO_INCREMENT cho bảng `data_types`
 --
 ALTER TABLE `data_types`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT cho bảng `failed_jobs`
@@ -1033,7 +1148,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT cho bảng `jobs`
 --
 ALTER TABLE `jobs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT cho bảng `list_comments`
@@ -1051,7 +1166,7 @@ ALTER TABLE `menus`
 -- AUTO_INCREMENT cho bảng `menu_items`
 --
 ALTER TABLE `menu_items`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT cho bảng `migrations`
@@ -1069,7 +1184,7 @@ ALTER TABLE `pages`
 -- AUTO_INCREMENT cho bảng `permissions`
 --
 ALTER TABLE `permissions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=86;
 
 --
 -- AUTO_INCREMENT cho bảng `personal_access_tokens`
@@ -1099,13 +1214,31 @@ ALTER TABLE `settings`
 -- AUTO_INCREMENT cho bảng `staffs`
 --
 ALTER TABLE `staffs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT cho bảng `staff_implement_jobs`
+--
+ALTER TABLE `staff_implement_jobs`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT cho bảng `teams`
 --
 ALTER TABLE `teams`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT cho bảng `team_implement_jobs`
+--
+ALTER TABLE `team_implement_jobs`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT cho bảng `tests`
+--
+ALTER TABLE `tests`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT cho bảng `translations`
@@ -1147,6 +1280,19 @@ ALTER TABLE `menu_items`
 ALTER TABLE `permission_role`
   ADD CONSTRAINT `permission_role_permission_id_foreign` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `permission_role_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `staff_implement_jobs`
+--
+ALTER TABLE `staff_implement_jobs`
+  ADD CONSTRAINT `staff_implement_jobs_ibfk_1` FOREIGN KEY (`job_id`) REFERENCES `jobs` (`id`);
+
+--
+-- Các ràng buộc cho bảng `team_implement_jobs`
+--
+ALTER TABLE `team_implement_jobs`
+  ADD CONSTRAINT `team_implement_jobs_ibfk_1` FOREIGN KEY (`team_id`) REFERENCES `teams` (`id`),
+  ADD CONSTRAINT `team_implement_jobs_ibfk_2` FOREIGN KEY (`job_id`) REFERENCES `jobs` (`id`);
 
 --
 -- Các ràng buộc cho bảng `users`

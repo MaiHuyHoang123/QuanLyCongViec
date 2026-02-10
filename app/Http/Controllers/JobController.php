@@ -7,6 +7,8 @@ use App\Job;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 use App\Models\File;
+use App\StaffImplementJob;
+use App\TeamImplementJob;
 use Illuminate\Http\UploadedFile;
 
 class JobController extends Controller
@@ -17,6 +19,8 @@ class JobController extends Controller
     public function index()
     {
         //
+        $jobs = Job::all();
+        return response()->json($jobs);
     }
 
     /**
@@ -45,10 +49,17 @@ class JobController extends Controller
         $job->end_time = $end_time;
         $job->prioritize = $data['prioritize'];
         $job->status = '1';
-
+        $job->save();
+        TeamImplementJob::create([
+            'team_id' => $request->team_implement_job,
+            'job_id' => $job->id
+        ]);
+        StaffImplementJob::create([
+            'staff_id' => $request->staff_implement_job,
+            'job_id' => $job->id
+        ]);
         // $file = $data['start_file'];
         // $job->start_file =  $file;
-        $job->save();
         return redirect('/')->with('success', 'Thêm công việc thành công!');
     }
 
@@ -103,5 +114,39 @@ class JobController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+    public function completeJob(Request $request)
+    {
+        $job = Job::where('id', $request->jobId)->first();
+        if ($job) {
+            $job->status = 2;
+            $job->save();
+            return response()->json(['message' => 'thành công'], 200);
+        } else {
+            return response()->json(['message' => 'không có công việc trên'], 500);
+        }
+    }
+    public function updateJob(Request $request)
+    {
+        $job = Job::find($request->job_id);
+        if ($job === null) {
+            return redirect('/')->with('error', 'không tồn tại bản ghi này');
+        } else {
+            $teamImplementJob = TeamImplementJob::updateOrCreate(
+                ['job_id' => $request->job_id],
+                ['job_id' => $request->job_id, 'team_id' => $request->team_implement_job]
+            );
+            $staffImplementJob = StaffImplementJob::updateOrCreate(
+                ['job_id' => $request->job_id],
+                ['job_id' => $request->job_id, 'staff_id' => strval($request->staff_implement_job)]
+            );
+            $start_time = Carbon::createFromFormat('d-m-Y', $request->start_time);
+            $end_time = Carbon::createFromFormat('d-m-Y', $request->end_time);
+            $dataUpdate = collect($request->all())->forget('team_implement_job')
+            ->forget('_token')->forget('start_time')->forget('end_time')
+            ->merge(['start_time' => $start_time,'end_time' => $end_time])->toArray();
+            $job->update($dataUpdate);
+            return redirect('/')->with('success', 'sửa thành công');
+        }
     }
 }

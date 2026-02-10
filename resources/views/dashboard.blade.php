@@ -9,7 +9,7 @@
     <meta name="author" content="NobleUI">
     <meta name="keywords"
         content="nobleui, bootstrap, bootstrap 5, bootstrap5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
-
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Manage</title>
 
     <!-- Fonts -->
@@ -38,7 +38,6 @@
     <link rel="stylesheet" href="{{ asset('assets/css/demo1/style.css') }}">
     <!-- End layout styles -->
 
-
     <style>
         #dropdownMenuButton7:hover {
             cursor: pointer;
@@ -48,9 +47,18 @@
             vertical-align: middle;
         }
     </style>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- import alpinejs -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+
+    <!-- import sweetalert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </head>
 
-<body>
+<body x-data="app">
     @include('layout.sidebar')
     <div class="page-wrapper">
         @include('layout.navbar')
@@ -59,6 +67,12 @@
         @include('modal.insert_modal')
     </div>
     </div>
+
+    <!-- jquery cdn -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 
     <!-- core:js -->
     <script src="{{ asset('assets/vendors/core/core.js') }}"></script>
@@ -92,11 +106,10 @@
                     var targetCell = event.target.closest('td');
                     var isLastCell = targetCell && targetCell.cellIndex === targetCell.parentNode
                         .cells.length - 1;
-                    var isSecondLastCell = targetCell && targetCell.cellIndex === targetCell
-                        .parentNode.cells.length - 2;
+                    var isFirstCell = targetCell && targetCell.cellIndex === 0;
 
                     // Kiểm tra xem sự kiện click có xuất phát từ cột cuối cùng hoặc cột gần cuối không
-                    if (!isLastCell && !isSecondLastCell) {
+                    if (!isLastCell && !isFirstCell) {
                         // Reset màu cho tất cả các hàng
                         rows.forEach(function(r) {
                             r.classList.remove('table-active');
@@ -107,7 +120,7 @@
 
                         var jobId = row.id;
 
-                        // Chỉ hiển thị modal nếu không click vào ô cuối cùng hoặc ô gần cuối
+                        // Chỉ hiển thị modal nếu không click vào ô cuối cùng hoặc ô đầu tiên
                         showJobModal(jobId);
                     }
                 });
@@ -171,14 +184,65 @@
                 $.ajax({
                     url: '/sua/' + jobId,
                     type: 'GET',
-                    success: function(data) {
+                    success: async (data) => {
                         $('#modalContent').html(data);
                         $('#myModal').modal('show');
+                        // lấy thông tin các team
+                        var listTeam = await (await fetch(
+                            '{{ route('team.all') }}')).json();
+                        var teamImplementJob = await (await fetch(
+                            `{{ route('team.implement-job') }}/${jobId}`)).json();
+                        var optionTeam = '<option class="team-option">None ...</option>';
+                        listTeam.forEach((element) => {
+                            if (element.id === teamImplementJob.id) {
+                                optionTeam +=
+                                    `<option selected class="team-option" value="${element.id}">${element.name}</option>`;
+                            } else {
+                                optionTeam +=
+                                    `<option class="team-option" value="${element.id}">${element.name}</option>`;
+                            }
+                        })
+                        $('.selection-team').html(optionTeam);
+
+                        // lấy dữ liệu về nhân viên
+                        var listStaff = await (await fetch(
+                            '{{ route('staff.all') }}')).json();
+                        // lấy mảng các nhân viên thực hiện job đó
+                        var listStaffImplementJob = await (await fetch(
+                            `{{ route('staff.implement-job') }}/${jobId}`)).json();
+                        // lấy ra mảng id của các đối tượng
+                        var listStaffIdImplementJob = listStaffImplementJob.map((element) => {
+                            return element.id;
+                        })
+                        // thêm các option nhân viên
+                        var optionStaff = '';
+                        listStaff.forEach((element) => {
+                            if(listStaffIdImplementJob.includes(element.id)){
+                                optionStaff +=
+                                `<option class="staff-option" disabled value="${element.id}" @click="staffSelected(${element.id},'${element.name}',event)">${element.name}</option>`;
+                            }else{
+                                optionStaff +=
+                                    `<option class="staff-option" value="${element.id}" @click="staffSelected(${element.id},'${element.name}',event)">${element.name}</option>`;
+                            }
+                        })
+    
+                        $('#staff-implement-job-edit').html(optionStaff);
+                        // tạo các ô hiển thị tên nhân viên đã chọn lên màn hình
+                        var selectedStaff = '';
+                        listStaffImplementJob.forEach((element) => {
+                            $()
+                            selectedStaff += `<div class="item-selected ${element.id}">
+                        <span >${element.name}</span>
+                        <svg @click="removeStaffSelected(${element.id},'${element.name}')" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;cursor: pointer"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z"></path></svg>
+                    </div>`;
+                        });
+                        $('.list-item-selected').html(selectedStaff);
                     },
                     error: function() {
                         alert('Đã xảy ra lỗi khi lấy thông tin chi tiết công việc.');
                     }
                 });
+
             });
         });
     </script>
@@ -226,6 +290,173 @@
             </div>
         </div>
     </div>
+
+    <!-- code alpinejs -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('app', () => ({
+                // biến lưu trữ danh sách các nhân viên
+                listStaff: null,
+                listTeam: null,
+                value: null,
+                async init() {
+                    var jobs = await (await fetch('{{ route('job.index') }}')).json();
+
+                    // thêm sự kiện click cho ô chọn nhân viên thực hiện
+                    $('.selection-team').one('mousedown', async (event) => {
+                        this.listTeam = await (await fetch('{{ route('team.all') }}'))
+                            .json();
+                        var optionTeam = '<option @click="selectedTeam()" class="team-option">None ...</option>';
+                        this.listTeam.forEach((element) => {
+                            optionTeam +=
+                                `<option @click="selectedTeam()" class="team-option" value="${element.id}" >${element.name}</option>`;
+                        })
+                        event.target.innerHTML = optionTeam;
+
+                    })
+
+                    // click vào ô chọn nhân viên thực hiện và lấy dữ liệu về nhân viên
+                    $('.list-item-selected').one('mousedown', async (event) => {
+                        this.listStaff = await (await fetch(
+                            '{{ route('staff.all') }}')).json();
+                        var optionStaff = '';
+                        this.listStaff.forEach((element) => {
+                            optionStaff +=
+                                `<option class="staff-option" value="${element.id}" @click="staffSelected(${element.id},'${element.name}',event)">${element.name}</option>`;
+                        })
+                        $('#staff-implement-job').html(optionStaff);
+
+                    })
+
+                    // check các dự án đã hoàn thành
+                    jobs.forEach(function(element) {
+                        if (element.status === 2) {
+                            $(`input[name="${element.id}"]`).attr('checked', true);
+                        }
+                    })
+                },
+                // xác nhận khi người dùng chọn hoàn thành công việc
+                checkComplete(id, event) {
+                    Swal.fire({
+                        title: "Bạn có muốn thực hiện thay đổi?",
+                        icon: "question",
+                        showCancelButton: true,
+                        confirmButtonColor: "#3085d6",
+                        cancelButtonColor: "#d33",
+                        confirmButtonText: "Đồng ý",
+                        cancelButtonText: "Hủy bỏ"
+                    }).then((result) => {
+                        // Kiểm tra xem người dùng đã nhấn nút Confirm hay không
+                        if (result.isConfirmed) {
+                            var csrfToken = $('meta[name="csrf-token"]').attr('content');
+                            $.ajax({
+                                url: "{{ route('job.complete') }}",
+                                method: "POST",
+                                data: {
+                                    jobId: id
+                                },
+                                headers: {
+                                    'X-CSRF-TOKEN': csrfToken
+                                },
+                                success: function(data) {
+                                    // Xử lý dữ liệu khi yêu cầu thành công
+                                    Swal.fire({
+                                        title: "Thay đổi thành công",
+                                        icon: "success",
+                                    }).then((result) => {
+                                        location.reload();
+                                    })
+                                },
+                                error: function(jqXHR, textStatus, errorThrown) {
+                                    // Xử lý lỗi khi yêu cầu thất bại
+                                    if (jqXHR.status === 401) {
+                                        window.location =
+                                            '{{ route('voyager.login') }}'
+                                    } else {
+                                        Swal.fire({
+                                            title: "Có lỗi xảy ra vui lòng thử lại",
+                                            icon: "error"
+                                        })
+                                        event.target.checked = false;
+                                    }
+                                },
+                            });
+                            // Thực hiện hành động sau khi người dùng nhấn Confirm
+                        } else {
+                            event.target.checked = false;
+                            // Thực hiện hành động sau khi người dùng nhấn cancel
+                        }
+                    });;
+                },
+                // xử lý khi chọn nhân viên
+                staffSelected(staffId, staffName,event) {
+                    // hiển thị nhân viên vừa chọn
+                    var selectedItem = `<div class="item-selected ${staffId}">
+                        <span >${staffName}</span>
+                        <svg @click="removeStaffSelected(${staffId},'${staffName}')" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;cursor: pointer"><path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z"></path></svg>
+                    </div>`;
+                    $('.list-item-selected').append(selectedItem);
+
+                    // disable option đã chọn
+                    event.target.disabled = true;
+
+                    // thêm id của nhân viên đã chọn vào ô input
+                    var listStaffIdSelected = $('.selection-staff').val();
+                    if (!listStaffIdSelected) {
+                        listStaffIdSelected = staffId;
+                    } else {
+                        listStaffIdSelected = listStaffIdSelected + ',' + staffId;
+                    }
+                    $('.selection-staff').val(listStaffIdSelected);
+                },
+                // nhấn nút xóa nhân viên đã chọn
+                removeStaffSelected(staffId, staffName) {
+                    // xóa nhân viên đã chọn
+                    $(`.${staffId}`).remove();
+                    // đặt lại disabled của nhân viên vừa xóa thành false
+                    $(`option[value="${staffId}"]`).prop('disabled', false);
+                    // xóa id của nhân viên vừa chọn khỏi ô input
+                    var listStaffIdSelected = $('.selection-staff').val().split(',');
+                    staffId = staffId.toString();
+                    listStaffIdSelected.forEach(function(item, index) {
+                        if (item === staffId) {
+                            listStaffIdSelected.splice(index, 1);
+                        }
+                    });
+                    listStaffIdSelected.join(',');
+                    $('.selection-staff').val(listStaffIdSelected);
+                    console.log($('.selection-staff').val());
+                },
+                // nhấn nút thêm công việc
+                showModalInsert() {
+                    $('.selection-team').val(null);
+                    $('.list-item-selected').empty();
+                    $('.staff-option').each((index,element) => {
+                        element.disabled = false;
+                        console.log(element);
+                    });
+                },
+                selectedTeam(){
+                    console.log(123);
+                    console.log($('.selection-team').val());
+                }
+            }))
+        })
+    </script>
+
+    <style>
+        .item-selected {
+            display: inline-block;
+            border-width: 1px;
+            border-style: solid;
+            border-radius: 0.5rem;
+            background-color: rgb(229 231 235);
+            border-color: rgb(3 7 18);
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            margin: 3px;
+        }
+    </style>
 </body>
 
 </html>

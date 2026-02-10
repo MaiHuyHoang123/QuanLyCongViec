@@ -24,7 +24,17 @@
                     </div>
                     <div class="mb-3">
                         <label for="taskName" class="form-label">File công việc:</label>
-                        <input type="file" class="form-control bg-transparent border-primary" id="taskName" name="start_file" required>
+                        <input type="file" class="form-control bg-transparent border-primary" id="taskName" name="start_file">
+                    </div>
+                    <div class="mb-3">
+                        <label for="taskName" class="form-label">Nhóm thực hiện:</label>
+                        <select class="form-select selection-team bg-transparent border-primary" name="team_implement_job" aria-label="Default select example">
+                            <option>Nhóm thực hiện ...</option>
+                       </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="taskName" class="form-label">Nhân viên thực hiện:</label>
+                        <x-multi-select class="form-control bg-transparent border-primary selection-staff" id="staff-implement-job" name="staff_implement_job"></x-multi-select>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
@@ -57,7 +67,7 @@
                                 <label class="form-check-label" for="radioInline">
                                     Có
                                 </label>
-                                <input type="radio" class="form-check-input" name="prioritize" id="radioInline" value="1">
+                                <input type="radio" class="form-check-input" name="prioritize" id="radioInline" value="1" checked>
                             </div>
                             <div class="form-check form-check-inline">
                                 <label class="form-check-label" for="radioInline1">

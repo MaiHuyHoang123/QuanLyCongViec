@@ -23,7 +23,7 @@
                     <input type="text" class="form-control bg-transparent border-primary" placeholder="Select date"
                         data-input>
                 </div>
-                <button type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" data-bs-toggle="modal"
+                <button @click="showModalInsert()" type="button" class="btn btn-primary btn-icon-text mb-2 mb-md-0" data-bs-toggle="modal"
                     data-bs-target="#addTaskModal">
                     <i class="btn-icon-prepend" data-feather="edit"></i>
                     Thêm công việc
@@ -34,6 +34,19 @@
             <div id="alertDiv" class="alert alert-success alert-dismissible fade show" role="alert">
                 {{-- <strong>Lưu thành công!</strong> --}}
                 {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button>
+            </div>
+            <script>
+                // Sử dụng JavaScript để ẩn thông báo sau khoảng thời gian
+                setTimeout(function() {
+                    document.getElementById('alertDiv').style.display = 'none';
+                }, 3000);
+            </script>
+        @endif
+        @if (session('error'))
+            <div id="alertDiv" class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{-- <strong>Lưu thành công!</strong> --}}
+                {{ session('error') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button>
             </div>
             <script>
@@ -56,19 +69,24 @@
                             <table class="table table-hover mb-0" id="tbl">
                                 <thead>
                                     <tr>
+                                        <th class="pt-0">Hoàn thành</th>
                                         <th class="pt-0">Tên</th>
                                         <th class="pt-0">Tiêu đề</th>
                                         <th class="pt-0">Bắt đầu</th>
                                         <th class="pt-0">Kết thúc</th>
                                         <th class="pt-0">Trạng thái</th>
                                         <th class="pt-0">Tình trạng</th>
-                                        <th class="pt-0">Báo cáo</th>
                                         <th class="pt-0">Hành động</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($jobs as $job)
                                         <tr id="{{ $job->id }}" class="clickable-row">
+                                            <td>
+                                                <div class="form-check form-switch">
+                                                    <input @click="checkComplete({{ $job->id }},event)" class="form-check-input check-complete" type="checkbox" name="{{ $job->id }}">
+                                                </div> 
+                                            </td>
                                             <td>{{ $job->name }}</td>
                                             <td>{{ $job->desc }}</td>
                                             <td>{{ \Carbon\Carbon::parse($job->start_time)->format('d-m-Y') }}</td>
@@ -98,16 +116,18 @@
                                             </td>
                                             <td>
                                                 @php
-                                                    $date1 = new DateTime();
-                                                    $date2 = new DateTime($job->end_time);
-                                                    $interval = $date1->diff($date2);
-                                                    $numberOfDays = $interval->format('%r%a');
+                                                    $date1 = new DateTime('now', new DateTimeZone('Asia/Ho_Chi_Minh'));
+                                                    $formattedDate = $date1->format('Y-m-d');
+                                                    $currentDate = new DateTime($formattedDate);
+                                                    $deadline = new DateTime($job->end_time);
+                                                    $interval = $currentDate->diff($deadline);
+                                                    $numberOfDays = $interval->format('%r%d');
                                                 @endphp
                                                 @if ($job->status == 2)
                                                     <span class="badge bg-success">Hoàn thành</span>
                                                 @else
                                                     @if ($numberOfDays >= 0)
-                                                        @if ($numberOfDays < 4)
+                                                        @if ($numberOfDays < 1)
                                                             <span class="badge bg-warning">Đến hạn</span>
                                                         @else
                                                             <span class="badge bg-success">Trong hạn</span>
@@ -118,11 +138,7 @@
                                                 @endif
                                             </td>
                                             <td>
-                                                <button class="btn btn-primary report-btn"
-                                                    data-job-id="{{ $job->id }}">Báo cáo</button>
-                                            </td>
-                                            <td>
-                                                <div class="dropdown" id="dropdownMenuButton7" data-bs-toggle="dropdown"
+                                                {{-- <div class="dropdown" id="dropdownMenuButton7" data-bs-toggle="dropdown"
                                                     aria-haspopup="true" aria-expanded="false">
                                                     <a type="button">
                                                         <i class="icon-lg text-muted pb-3px"
@@ -132,29 +148,31 @@
                                                         <a class="dropdown-item d-flex align-items-center"
                                                             href="javascript:;"><i data-feather="eye"
                                                                 class="icon-sm me-2"></i> <span
-                                                                class="">Xem</span></a>
+                                                                class="">Xem</span></a> --}}
                                                         <a class="dropdown-item d-flex align-items-center"
                                                             href="javascript:;" data-job-id="{{ $job->id }}"><i data-feather="edit-2"
                                                                 class="icon-sm me-2"></i> <span
                                                                 class="">Sửa</span></a>
-                                                        <a class="dropdown-item d-flex align-items-center"
+                                                        {{-- <a class="dropdown-item d-flex align-items-center"
                                                             href="javascript:;"><i data-feather="trash"
                                                                 class="icon-sm me-2"></i> <span
                                                                 class="">Xóa</span></a>
                                                     </div>
-                                                </div>
+                                                </div> --}}
                                             </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
                             </table>
                         </div>
-                        <div class="d-flex justify-content-end" style="margin-top: 25px">
+                        {{-- <div class="d-flex justify-content-end" style="margin-top: 25px">
                             {{ $jobs->links('pagination::bootstrap-4') }}
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    
 @endsection
+
